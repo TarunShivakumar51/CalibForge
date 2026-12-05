@@ -3,7 +3,7 @@ import cv2
 
 def detect_corners(frame):
 
-    if frame == None:
+    if frame is None:
         return None
 
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
@@ -16,6 +16,9 @@ def detect_corners(frame):
 
     detector = cv2.aruco.CharucoDetector(board)
 
-    corners, ids, rejected = detector.detectMarkers(gray)
+    charuco_corners, charuco_ids = detector.detectBoard(gray)
 
-    return corners, ids, rejected
+    if charuco_ids is not None:
+        pixel_charuco_corners = charuco_corners.reshape(-1, 2)
+
+        return pixel_charuco_corners, charuco_ids.flatten()

@@ -16,7 +16,7 @@ def detect_corners(frame):
 
     detector = cv2.aruco.CharucoDetector(board)
 
-    charuco_corners, charuco_ids = detector.detectMarkers(gray)
+    charuco_corners, charuco_ids = detector.detectBoard(gray)
 
     if charuco_ids is not None:
         pixel_charuco_corners = charuco_corners.reshape(-1, 2)

@@ -35,8 +35,15 @@ def bundle_adjustment(frame_one, frame_two, K):
     points_4d = cv2.triangulatePoints(P1, P2, keypoint_one, keypoint_two)
     points_3d = (points_4d[:3] / points_4d[3]).T
 
-    _u1 = fx * (points_3d[:, 0] / points_3d[:, 2])
-    _v1 = fy * (points_3d[:, 0] / points_3d[:, 2])
+    u1 = fx * (points_3d[:, 0] / points_3d[:, 2])
+    v1 = fy * (points_3d[:, 0] / points_3d[:, 2])
 
-    _u2 = fx * ((points_3d[:, 0] - t[0, 0]) / points_3d[:, 2])
-    _v2 = fy * ((points_3d[:, 0]) - t[0, 1] / points_3d[:, 2])
+    u2 = fx * ((points_3d[:, 0] - t[0, 0]) / points_3d[:, 2])
+    v2 = fy * ((points_3d[:, 0] - t[0, 1]) / points_3d[:, 2])
+
+    proj_point1 = np.array([u1, v1])
+    proj_point2 = np.array([u2, v2])
+
+    err1 = keypoint_one - proj_point1
+    err2 = keypoint_two - proj_point2
+    _E = err1[0] ** 2 + err1[1] ** 2 + err2[0] ** 2 + err2[1] ** 2
